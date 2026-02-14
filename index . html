@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yıldızlar ve Çimenler Altında 3 Zambak</title>
+    <style>
+        :root {
+            --flower-color: #fff0f3; 
+            --petal-border: #ffb3c1;
+            --center-color: #ffd93d; 
+            --leaf-color: #2d5a27;   
+            --grass-color: #1a3317;
+            --bg-color: #0b132b;     
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            background: radial-gradient(circle at center, #1c2541 0%, #0b132b 100%);
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* Yıldızlar */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Çimenlik Zemin */
+        .ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(to bottom, #1a3317, #0a1a08);
+            z-index: 5;
+        }
+
+        .grass-blade {
+            position: absolute;
+            bottom: 55px;
+            width: 4px;
+            height: 25px;
+            background: var(--grass-color);
+            border-radius: 50% 50% 0 0;
+            transform-origin: bottom;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* Kalp Efekti */
+        .heart-particle {
+            position: absolute;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            top: -20px;
+            animation: fall linear forwards;
+            z-index: 100;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Buket Konteynırı */
+        .bouquet-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 40px;
+            height: 550px;
+            position: relative;
+            z-index: 10;
+            padding-bottom: 30px; /* Çimenlerin içinden çıksınlar */
+        }
+
+        .flower-unit {
+            opacity: 0;
+            transform: translateY(300px);
+            transition: all 1.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .is-open {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .flower-unit:nth-child(1) { transition-delay: 0.2s; }
+        .flower-unit:nth-child(2) { transition-delay: 0.4s; }
+        .flower-unit:nth-child(3) { transition-delay: 0.6s; }
+
+        .flower-head {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            z-index: 2;
+            animation: float 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 240, 243, 0.2));
+        }
+
+        .petal {
+            position: absolute;
+            background: var(--flower-color);
+            width: 40px;
+            height: 90px;
+            border-radius: 50% 50% 50% 50% / 100% 100% 10% 10%;
+            left: 60px;
+            top: 20px;
+            transform-origin: bottom center;
+            border: 1px solid var(--petal-border);
+            box-shadow: inset 0 0 15px rgba(255, 179, 193, 0.3);
+        }
+
+        .petal:nth-child(1) { transform: rotate(0deg); }
+        .petal:nth-child(2) { transform: rotate(60deg); }
+        .petal:nth-child(3) { transform: rotate(120deg); }
+        .petal:nth-child(4) { transform: rotate(180deg); }
+        .petal:nth-child(5) { transform: rotate(240deg); }
+        .petal:nth-child(6) { transform: rotate(300deg); }
+
+        .center {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: var(--center-color);
+            border-radius: 50%;
+            top: 85px;
+            left: 68px;
+            z-index: 10;
+            box-shadow: 0 0 15px var(--center-color);
+        }
+
+        .stem {
+            width: 8px;
+            height: 250px;
+            background: linear-gradient(to bottom, var(--leaf-color), #0a1a08);
+            border-radius: 5px 5px 0 0;
+            margin-top: -55px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .leaf {
+            width: 60px;
+            height: 30px;
+            background: var(--leaf-color);
+            border-radius: 50px 0 50px 0;
+            position: absolute;
+            top: 80px;
+            left: -50px;
+            transform: rotate(-25deg);
+        }
+
+        .flower-unit:nth-child(2) .leaf {
+            left: 0px;
+            border-radius: 0 50px 0 50px;
+            transform: rotate(25deg);
+            top: 120px;
+        }
+
+        #hint {
+            position: absolute;
+            top: 35%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ffb3c1;
+            font-size: 1.4rem;
+            text-align: center;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+            z-index: 20;
+        }
+
+        .main-message {
+            position: absolute;
+            top: 15%;
+            color: #ffb3c1;
+            font-weight: bold;
+            font-size: 1.8rem;
+            text-align: center;
+            width: 100%;
+            opacity: 0;
+            transition: 2s ease 1s;
+            text-shadow: 0 0 20px rgba(255, 179, 193, 0.8);
+            z-index: 20;
+        }
+
+        .is-open ~ .main-message { opacity: 1; }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body onclick="openSurprise()">
+
+    <div id="stars-container"></div>
+    
+    <div class="ground" id="grass-ground"></div>
+
+    <div id="hint">Sana Bir Süprizim Varrr<br>Dokun bakalım! ✨</div>
+
+    <div class="bouquet-container">
+        <div class="flower-unit">
+            <div class="flower-head">
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="center"></div>
+            </div>
+            <div class="stem"><div class="leaf"></div></div>
+        </div>
+
+        <div class="flower-unit">
+            <div class="flower-head">
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="center"></div>
+            </div>
+            <div class="stem"><div class="leaf"></div></div>
+        </div>
+
+        <div class="flower-unit">
+            <div class="flower-head">
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="center"></div>
+            </div>
+            <div class="stem"><div class="leaf"></div></div>
+        </div>
+        
+        <div class="main-message" id="msg">Sevgililer Günümüz Kutlu Olsun Birtanemmm 🌸</div>
+    </div>
+
+    <script>
+        // Yıldız ve Çimen oluşturma
+        function initScene() {
+            const starContainer = document.getElementById('stars-container');
+            const ground = document.getElementById('grass-ground');
+            
+            // Yıldızlar
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 3 + 'px';
+                star.style.width = size;
+                star.style.height = size;
+                star.style.top = Math.random() * 70 + 'vh';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.setProperty('--duration', Math.random() * 3 + 2 + 's');
+                starContainer.appendChild(star);
+            }
+
+            // Çimen Bıçakları
+            for (let i = 0; i < 60; i++) {
+                const grass = document.createElement('div');
+                grass.className = 'grass-blade';
+                grass.style.left = Math.random() * 100 + 'vw';
+                grass.style.height = (Math.random() * 20 + 15) + 'px';
+                grass.style.animationDelay = Math.random() * 2 + 's';
+                grass.style.opacity = Math.random() * 0.5 + 0.5;
+                ground.appendChild(grass);
+            }
+        }
+        initScene();
+
+        function createHeart() {
+            const symbols = ['🤍','🌸']; 
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        function openSurprise() {
+            const units = document.querySelectorAll('.flower-unit');
+            units.forEach(u => u.classList.add('is-open'));
+            document.getElementById('hint').style.display = 'none';
+            document.getElementById('msg').style.opacity = '1';
+            setInterval(createHeart, 250);
+        }
+    </script>
+</body>
+</html>
